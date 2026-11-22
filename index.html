@@ -634,12 +634,12 @@
       "Streamlined furnishings, layered neutrals, and discreet architectural lighting.",
       "Rich wood, layered wool and linen, and leather or aged-metal accents.")},
     {t:"Which finishing touch would you choose for a room?", pts:1, img:"q11-finishing-touch", ar:"ar-sq", o:O(
-      "A framed landscape, a graceful mirror, and a pair of classic lamps.",
-      "A substantial sculptural object or striking architectural artwork.",
-      "Handmade pottery, natural branches, and a timeworn wooden bowl.",
-      "An organic ceramic vessel and a single airy branch arrangement.",
+      "A graceful round mirror, a classic brass lamp, and fresh white hydrangeas.",
+      "Striking charcoal artwork and a sculptural metal accent.",
+      "A landscape painting, iron lanterns, and a natural stone wall.",
+      "Organic ceramic vessels and a single airy branch.",
       "A large abstract artwork and a few carefully chosen objects.",
-      "Landscape artwork, a crafted leather accent, and a heritage textile.")},
+      "A cow skull, ranch-inspired artwork, and wild branches in an earthy vase.")},
     {t:"Which design pairing feels most like your ideal home?", pts:1, img:"q12-pairing", ar:"ar-sq", o:O(
       "Traditional elegance + fresh, tailored details.",
       "Raw construction materials + precise, refined design.",
@@ -691,6 +691,8 @@
   const PHOTOS = new Set([]);
   function imgTag(folder, style, alt, ext){
     if (PHOTOS.has(folder+'/'+style)) ext = 'jpg';
+    /* Q11: these two photos are swapped so each photo matches its description */
+    style = ({"q11-finishing-touch/modern-classic":"timeless-contemporary","q11-finishing-touch/timeless-contemporary":"modern-classic"})[folder+'/'+style] || style;
     return `<span class="ph"><img src="img/${folder}/${style}.${ext||'jpg'}" alt="${alt.replace(/"/g,'&quot;')}" onerror="this.remove()"></span>`;
   }
   function setProg(n){ prog.style.width = (n/12*100)+"%"; }
