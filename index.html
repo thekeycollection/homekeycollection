@@ -456,7 +456,7 @@
       <details><summary>Where are the pieces from?</summary><p>We shop a mix of trusted retailers <span class="tbd">such as Wayfair, Target, and Amazon</span>. Every item comes with a link.</p></details>
       <details><summary>How long does it take?</summary><p>You'll get your redesigned room within <span class="tbd">7 business days</span> of sending your photos and questionnaire.</p></details>
       <details><summary>Can I request changes?</summary><p><span class="tbd">Each Room Key includes one round of small swaps.</span></p></details>
-      <details><summary>Can I give a Room Key as a gift?</summary><p>Yes! <a data-link="roomKeyGift" href="#">Buy a Room Key gift</a> ($79) and tell us who it's for at checkout. Within 24 hours, Jaime will email you a gift certificate to print or forward (or send it straight to them if you include their email). Gift certificates don't expire. To redeem, the recipient emails <a href="mailto:design@homekeycollection.com">design@homekeycollection.com</a> and Jaime sends their private questionnaire link.</p></details>
+      <details><summary>Can I give a Room Key as a gift?</summary><p>Yes! <a data-link="roomKeyGift" href="#">Give a Room Key</a> ($79): tell us who it's from and who it's for, then pay. Within 24 hours, Jaime emails the gift certificate to you to print or forward, or straight to your friend if you'd like. Gift certificates don't expire. To start, your friend just scans the code on the certificate.</p></details>
       <details><summary>Does it include installation or furniture?</summary><p>No. The Room Key is a design plan with shopping links. You buy the pieces directly from the retailers.</p></details>
       <details><summary>What if something doesn't fit or arrives damaged?</summary><p>Your Room Key is an artistic representation based on the photos and measurements you provide, so please double-check each item's dimensions before you buy. Products are sold and shipped by the retailers, so fit, shipping damage, and returns are handled with them. See our <a href="/terms/" target="_blank" rel="noopener">Terms &amp; Design Disclaimer</a>.</p></details>
     </div>
@@ -505,7 +505,7 @@
   const LINKS = {
     styleKey:  "#quiz",   // the quiz is built into this page
     roomKey:   "https://27c17f90-0795-491f-ae12-135f191bec25.paylinks.godaddy.com/7c22aa2e-be83-440e-b19a-b5d",   // GoDaddy Pay Link ($79 Room Key)
-    roomKeyGift: "https://pay.homekeycollection.com/room-key-gift",   // GoDaddy Pay Link ($79 Room Key Gift) — Jaime emails a gift certificate after payment
+    roomKeyGift: "/gift/",   // Gift form page (saves the details to the gift sheet), then sends buyers to the GoDaddy Pay Link ($79 Room Key Gift)
     questionnaire: "https://homekeycollection.com/room-key",   // Room Key questionnaire (locked; Jaime emails buyers the private ?k= link after payment)
     instagram: "https://www.instagram.com/obviouslyjaime/"
   };
@@ -524,6 +524,7 @@
   document.querySelectorAll('[data-link]').forEach(a => {
     const url = LINKS[a.dataset.link];
     if (url === "#quiz") { a.href = "#quiz"; a.addEventListener('click', e => { e.preventDefault(); openQuiz(); }); }
+    else if (url && url.startsWith("/")) { a.href = url; }   // pages on this site open in the same tab
     else if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
     else a.addEventListener('click', e => {
       e.preventDefault();
